@@ -87,8 +87,7 @@ input[type=number]{width:90px;font:inherit;padding:6px 8px;border:1px solid var(
 .q p{margin:0 0 6px;font-weight:700}
 .op{display:block;width:100%;text-align:start;font:inherit;font-size:16px;padding:7px 12px;margin:5px 0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;cursor:pointer}
 .op:hover{border-color:var(--pri)}
-.op.ok{background:var(--green);color:#fff;border-color:var(--green)}
-.op.no{background:var(--red);color:#fff;border-color:var(--red)}
+.op.sel{border-color:var(--pri);border-width:2px;background:var(--soft);font-weight:700}
 .pre{border:2px dashed var(--acc);background:#fffaf5}
 .score{font-size:24px;font-weight:800;color:var(--pri);text-align:center;margin:16px 0}
 .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
@@ -424,12 +423,8 @@ function renderQuizBox(container,key,items,onDone){
     w.innerHTML='<p>'+(i+1)+'. '+it.q[LANG==='ar'?0:1]+'</p>';
     it.o.forEach((o,j)=>{
       const b=document.createElement('button');b.className='op';b.textContent=o[LANG==='ar'?0:1];
-      if(s[i]!==null){
-        if(j===it.a)b.classList.add('ok');
-        else if(j===s[i])b.classList.add('no');
-        b.disabled=true;
-      }
-      b.onclick=()=>{if(s[i]!==null)return;s[i]=j;renderQuizBox(container,key,items,onDone)};
+      if(s[i]===j)b.classList.add('sel');
+      b.onclick=()=>{s[i]=j;renderQuizBox(container,key,items,onDone)};
       w.appendChild(b);
     });
     box.appendChild(w);
